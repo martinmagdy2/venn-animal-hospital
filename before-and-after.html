@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before & After Cases | VENN Animal Hospital</title>
+  <meta name="description" content="Witness the incredible medical recoveries and transformations of our pet patients at VENN Animal Hospital.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    .page-hero {
+      background: linear-gradient(135deg, #43362b 0%, #2a2118 50%, #1a140f 100%);
+      padding: 180px 20px 100px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(240,176,42,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: heroGlow 6s ease-in-out infinite alternate;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(240,176,42,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: heroGlow 8s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes heroGlow {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.3); opacity: 1; }
+    }
+    .page-hero .hero-badge-line {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(240,176,42,0.12); border: 1px solid rgba(240,176,42,0.25);
+      padding: 8px 22px; border-radius: 100px;
+      font-size: 0.85rem; font-weight: 700; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 2px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(4px);
+    }
+    .page-hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem); color: var(--gold);
+      margin-bottom: 24px; font-weight: 800;
+      position: relative; z-index: 1;
+    }
+    .page-hero h1 span { color: var(--white); }
+    .page-hero p {
+      font-size: 1.25rem; max-width: 700px; margin: 0 auto;
+      color: rgba(255,255,255,0.75); line-height: 1.8;
+      position: relative; z-index: 1;
+    }
+    .hero-deco {
+      position: absolute; opacity: 0.06; z-index: 0; pointer-events: none;
+      font-size: 5rem; color: var(--gold);
+    }
+    .hero-deco-1 { top: 25%; left: 8%; animation: floatDeco 7s ease-in-out infinite; }
+    .hero-deco-2 { bottom: 20%; right: 10%; animation: floatDeco 9s ease-in-out infinite reverse; }
+    .hero-deco-3 { top: 35%; right: 18%; font-size: 3.5rem; animation: floatDeco 5s ease-in-out infinite 1s; }
+    @keyframes floatDeco {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    .cases-section { padding: 100px 20px; background: var(--bg-light); }
+    .case-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(67,54,43,0.06);
+      margin-bottom: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .case-card { grid-template-columns: 1fr; }
+    }
+
+    /* Slider UI */
+    .ba-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .img-after, .img-before {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .img-before { clip-path: inset(0 50% 0 0); }
+    
+    .ba-slider {
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; z-index: 10;
+    }
+    .ba-line {
+      position: absolute; top: 0; left: 50%;
+      width: 4px; height: 100%; background: var(--gold);
+      pointer-events: none; z-index: 5;
+      transform: translateX(-50%);
+      display: flex; justify-content: center; align-items: center;
+    }
+    .ba-line::after {
+      content: '\f337'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      color: var(--brown); background: var(--gold);
+      width: 48px; height: 48px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 1.2rem;
+      border: 3px solid #fff;
+    }
+
+    .ba-labels {
+      position: absolute; bottom: 20px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; z-index: 8; pointer-events: none;
+    }
+    .ba-label {
+      background: rgba(0,0,0,0.6); color: #fff; padding: 6px 16px;
+      border-radius: 100px; font-weight: 700; font-size: 0.9rem; backdrop-filter: blur(4px);
+    }
+
+    /* Content UI */
+    .case-content { padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .case-badge {
+      display: inline-block; background: rgba(240,176,42,0.15); color: var(--gold);
+      padding: 6px 16px; border-radius: 100px; font-weight: 800; font-size: 0.85rem;
+      margin-bottom: 24px; text-transform: uppercase; letter-spacing: 1px; align-self: flex-start;
+    }
+    .case-content h3 { font-size: 2.2rem; color: var(--brown); margin-bottom: 20px; font-weight: 800; }
+    .case-content p { color: rgba(67,54,43,0.7); line-height: 1.8; margin-bottom: 30px; font-size: 1.1rem; }
+    
+    .case-details {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      border-top: 1px solid rgba(67,54,43,0.1); padding-top: 30px;
+    }
+    .detail-item h4 { font-size: 0.95rem; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;}
+    .detail-item p { margin: 0; font-weight: 600; color: var(--brown); font-size: 1.05rem;}
+    
+    @media (max-width: 600px) {
+      .case-content { padding: 30px 20px; }
+      .case-details { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="max-w">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="VENN" class="main-logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#why">Why VENN</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#team">Our Team</a>
+      <a href="before-and-after.html" style="color: var(--gold);">Before & After</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a href="https://wa.me/201080000657" target="_blank" class="nav-book nav-book-desktop" id="navBookBtn">Book a Visit</a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <i class="fas fa-paw hero-deco hero-deco-1"></i>
+  <i class="fas fa-bone hero-deco hero-deco-2"></i>
+  <i class="fas fa-heart hero-deco hero-deco-3"></i>
+  <div class="max-w reveal">
+    <div class="hero-badge-line"><i class="fas fa-sparkles"></i> Real Cases, Real Results</div>
+    <h1>Transforming <span>Lives</span></h1>
+    <p>Slide to witness remarkable recoveries and medical breakthroughs performed every day at VENN Animal Hospital.</p>
+  </div>
+</section>
+
+<section class="cases-section">
+  <div class="max-w">
+
+    <!-- More cases can be added here in the future -->
+    <!-- Case 1 -->
+    <article class="case-card reveal">
+      <div class="ba-wrapper">
+        <img class="img-after" src="images/before%20and%20after/Hershe%20after.jpeg" alt="Hershe After Treatment">
+        <img class="img-before" src="images/before%20and%20after/Hershe%20before.jpeg" alt="Hershe Before Treatment">
+        <div class="ba-line"></div>
+        <div class="ba-labels">
+          <span class="ba-label">Before</span>
+          <span class="ba-label">After</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="ba-slider">
+      </div>
+      <div class="case-content">
+        <span class="case-badge">Real Recoveries</span>
+        <h3>Hershe's Recovery</h3>
+        <p>Hershe arrived needing critical care. Through expert treatment, she made a full recovery, restoring her beautiful coat and vibrant spirit.</p>
+        <div class="case-details">
+          <div class="detail-item">
+            <h4>Patient</h4>
+            <p>Hershe</p>
+          </div>
+          <div class="detail-item">
+            <h4>Diagnosis</h4>
+            <p>Pemphigus Foliaceous</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Case 2 -->
+    <article class="case-card reveal">
+      <div class="ba-wrapper">
+        <img class="img-after" src="images/before%20and%20after/after.jpeg" alt="Stray Puppy After Treatment">
+        <img class="img-before" src="images/before%20and%20after/before.jpeg" alt="Stray Puppy Before Treatment">
+        <div class="ba-line"></div>
+        <div class="ba-labels">
+          <span class="ba-label">Before</span>
+          <span class="ba-label">After</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" class="ba-slider">
+      </div>
+      <div class="case-content">
+        <span class="case-badge">Real Recoveries</span>
+        <h3>Stray Puppy's Recovery</h3>
+        <p>This brave stray puppy was brought to us in need of urgent medical attention. With dedicated care and treatment, the puppy has made a wonderful transformation and is now healthy and thriving.</p>
+        <div class="case-details">
+          <div class="detail-item">
+            <h4>Patient</h4>
+            <p>Stray puppy</p>
+          </div>
+          <div class="detail-item">
+            <h4>Diagnosis</h4>
+            <p></p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- More cases can be added here in the future -->
+
+  </div>
+</section>
+
+<!-- Footer from main site -->
+<footer class="footer">
+  <div class="max-w">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="images/logo.png" alt="VENN" class="main-logo-img">
+        </a>
+        <p>Premium veterinary care in Cairo, Egypt. Advanced diagnostics, gentle hands, and a promise to always treat your pet like family.</p>
+        <div class="footer-socials">
+          <a href="https://web.facebook.com/vennanimalhospital" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/vennanimalhospital" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html#why">Why VENN</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#team">Our Team</a></li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="index.html#services">Emergency Care</a></li>
+          <li><a href="index.html#services">Vaccination</a></li>
+          <li><a href="index.html#services">Surgery</a></li>
+          <li><a href="index.html#services">Digital X-Ray</a></li>
+          <li><a href="index.html#services">Home Visits</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-line">
+          <span class="fc-icon">📍</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Venn+Animal+Hospital,+Cairo,+Egypt" target="_blank" class="footer-address-link">التجمع الخامس — الحي الأول — مول لايف ميديكال — خلف المحكمه, Cairo, Egypt</a>
+        </div>
+        <div class="footer-contact-line">
+          <span class="fc-icon">📞</span>
+          <a href="tel:+201080000657" style="color: var(--gold); font-weight:700;">01080000657</a>
+        </div>
+        <div class="footer-contact-line">
+          <span class="fc-icon">💬</span>
+          <a href="https://wa.me/201080000657" target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 VENN Animal Hospital.
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/201080000657?text=Hi%20VENN!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="wa-float" id="waFloat" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// Mobile Menu
+const toggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+
+// Scroll Reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Beautiful Before/After Slider Logic
+document.querySelectorAll('.ba-slider').forEach(slider => {
+  slider.addEventListener('input', (e) => {
+    const val = e.target.value;
+    const wrapper = e.target.closest('.ba-wrapper');
+    wrapper.querySelector('.img-before').style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+    wrapper.querySelector('.ba-line').style.left = `${val}%`;
+  });
+});
+</script>
+
+</body>
+</html>

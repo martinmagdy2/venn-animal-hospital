@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Story of 3azouz | VENN Animal Hospital</title>
+  <meta name="description" content="The inspiring story of 3azouz — a brave little warrior who survived a devastating accident and found a second chance at life at VENN Animal Hospital.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <style>
+    /* ═══════ Story Page Styles ═══════ */
+
+    /* Story article container */
+    .story-article {
+      padding: 48px 0 80px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .story-article p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      opacity: .82;
+      margin-bottom: 24px;
+    }
+    .story-article p strong {
+      opacity: 1;
+      color: var(--brown);
+    }
+    .story-article h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 48px 0 16px;
+      color: var(--brown);
+    }
+    .story-article h2 span {
+      color: var(--gold);
+    }
+
+    /* Image grid */
+    .story-img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .story-img-grid.single {
+      grid-template-columns: 1fr;
+    }
+    .story-img-grid.triple {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .story-img-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .story-img-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    .story-img-item:hover img {
+      transform: scale(1.03);
+    }
+    .story-img-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 12px 16px;
+      background: linear-gradient(to top, rgba(0,0,0,.6), transparent);
+      color: #fff;
+      font-weight: 700;
+      font-size: .82rem;
+    }
+
+    /* Video */
+    .story-video-block {
+      margin: 40px 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(67,54,43,.1);
+    }
+    .story-video-block video {
+      width: 100%;
+      display: block;
+    }
+
+    /* Quote / CTA block */
+    .story-quote {
+      background: rgba(240,176,42,.08);
+      border-left: 4px solid var(--gold);
+      padding: 24px 28px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 36px 0;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      font-weight: 600;
+      color: var(--brown);
+    }
+    .story-quote strong {
+      color: var(--gold);
+    }
+
+    /* Divider */
+    .story-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 40px 0;
+    }
+
+    /* ── Tablet (≤1024px) ── */
+    @media (max-width: 1024px) {
+      .story-img-grid.triple {
+        grid-template-columns: 1fr 1fr;
+      }
+      .story-img-item img {
+        height: 260px;
+      }
+    }
+
+    /* ── Mobile (≤768px) ── */
+    @media (max-width: 768px) {
+      /* Hero — padding-top must clear the fixed nav (~112px) */
+      .story-hero {
+        padding-top: 130px;
+        padding-bottom: 36px;
+      }
+      .story-hero h1 {
+        font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+        margin-bottom: 24px;
+        line-height: 1.1;
+      }
+      .story-hero .story-subtitle {
+        font-size: .95rem;
+        margin-bottom: 20px;
+      }
+      .story-hero .back-link {
+        font-size: .85rem;
+        margin-bottom: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255,255,255,.12);
+        padding: 8px 18px;
+        border-radius: 100px;
+        color: rgba(253,240,213,.8);
+      }
+      .story-hero-img {
+        max-width: 100%;
+        border-radius: 16px;
+      }
+      .story-hero-img img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      /* Article body — side padding so text doesn't touch edges */
+      .story-article {
+        padding: 28px 20px 40px;
+      }
+      .story-article p {
+        font-size: .95rem;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+      .story-article h2 {
+        font-size: 1.25rem;
+        margin: 28px 0 10px;
+      }
+
+      /* Images — single column, nice tall ratio */
+      .story-img-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 20px 0;
+        border-radius: 16px;
+      }
+      .story-img-grid.triple {
+        grid-template-columns: 1fr;
+      }
+      .story-img-item {
+        border-radius: 16px;
+      }
+      .story-img-item img {
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+      .story-img-caption {
+        font-size: .75rem;
+        padding: 8px 12px;
+      }
+
+      /* Video */
+      .story-video-block {
+        margin: 20px 0;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(67,54,43,.08);
+      }
+
+      /* Quote / CTA */
+      .story-quote {
+        padding: 20px 18px;
+        font-size: .92rem;
+        margin: 24px 0;
+        border-radius: 16px !important;
+        border-left: none !important;
+        border-top: 3px solid var(--gold) !important;
+      }
+      .story-quote p {
+        font-size: .92rem !important;
+        line-height: 1.6 !important;
+        margin-bottom: 6px !important;
+      }
+      .story-quote .btn-primary {
+        width: 100%;
+        justify-content: center;
+        font-size: .88rem;
+        padding: 14px 24px;
+      }
+      .story-quote div[style*="margin-top"] {
+        margin-top: 16px !important;
+      }
+
+      /* Divider */
+      .story-divider {
+        width: 40px;
+        margin: 24px 0;
+      }
+
+      /* General button */
+      .btn-primary {
+        font-size: .9rem;
+        padding: 13px 26px;
+      }
+    }
+
+    /* ── Small phones (≤480px) ── */
+    @media (max-width: 480px) {
+      /* Hero */
+      .story-hero {
+        padding-top: 120px;
+        padding-bottom: 24px;
+      }
+      .story-hero h1 {
+        font-size: 2.2rem;
+        line-height: 1.1;
+      }
+      .story-hero .story-subtitle {
+        font-size: .88rem;
+        margin-bottom: 16px;
+      }
+      .story-hero .back-link {
+        font-size: .78rem;
+        margin-bottom: 12px;
+        padding: 7px 14px;
+      }
+      .story-hero-img {
+        border-radius: 14px;
+      }
+      .story-hero-img img {
+        aspect-ratio: 1 / 1;
+      }
+
+      /* Article body — more side padding on small screens */
+      .story-article {
+        padding: 20px 16px 32px;
+      }
+      .story-article p {
+        font-size: .88rem;
+        line-height: 1.65;
+        margin-bottom: 14px;
+      }
+      .story-article h2 {
+        font-size: 1.1rem;
+        margin: 22px 0 8px;
+      }
+
+      /* Images — portrait for visibility */
+      .story-img-item {
+        border-radius: 14px;
+      }
+      .story-img-item img {
+        aspect-ratio: 3 / 4;
+      }
+
+      /* Video */
+      .story-video-block {
+        margin: 16px 0;
+        border-radius: 14px;
+      }
+
+      /* Quote / CTA */
+      .story-quote {
+        padding: 16px 14px;
+        font-size: .85rem;
+        margin: 20px 0;
+        border-radius: 14px !important;
+      }
+      .story-quote p {
+        font-size: .85rem !important;
+        line-height: 1.55 !important;
+      }
+
+      /* Divider */
+      .story-divider {
+        width: 32px;
+        margin: 18px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav class="nav">
+  <div class="max-w">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="VENN" class="main-logo-img">
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#why">Why VENN</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#team">Our Team</a>
+      <a href="before-and-after.html">Before & After</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a href="https://wa.me/201080000657" target="_blank" class="nav-book nav-book-desktop">Book a Visit</a>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ STORY HERO ═══════ -->
+<section class="story-hero">
+  <div class="max-w">
+    <a href="index.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+    <h1>The Story of <span>3azouz</span></h1>
+    <p class="story-subtitle">A Brave Little Warrior</p>
+    <div class="story-hero-img">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.21 PM.jpeg" alt="3azouz happy and recovered">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ STORY CONTENT ═══════ -->
+<section class="story-article max-w">
+
+  <h2>How It All <span>Started</span></h2>
+
+  <p>At only seven months old, 3azouz was found alone on the streets after a bad car accident. He had a broken leg that sadly had to be amputated. However, things got worse when he developed a serious infection and his surgical wound opened up completely.</p>
+
+  <div class="story-img-grid">
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/before/WhatsApp Image 2026-03-31 at 3.21.54 PM (1).jpeg" alt="3azouz wound at arrival">
+    </div>
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/before/WhatsApp Image 2026-03-31 at 3.21.54 PM.jpeg" alt="3azouz wound closeup">
+    </div>
+  </div>
+
+  <div class="story-divider"></div>
+
+  <h2>The Fight for <span>Survival</span></h2>
+
+  <p>When he came to our clinic, he was very sick with a high fever. But 3azouz is a true fighter! With our team's help, he made an amazing recovery. In just one week, his wound was nearly closed and he was feeling much better.</p>
+
+  <div class="story-img-grid">
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/before/WhatsApp Image 2026-03-31 at 3.21.53 PM.jpeg" alt="3azouz wound during treatment">
+    </div>
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/before/WhatsApp Image 2026-03-31 at 3.21.50 PM.jpeg" alt="3azouz wound healing">
+    </div>
+  </div>
+
+  <div class="story-divider"></div>
+
+  <h2>3azouz <span>Today</span></h2>
+
+  <p>Today, 3azouz is one of the happiest and most playful three-legged dogs in the world. His story shows that with a little help and a lot of courage, anything is possible!</p>
+
+  <div class="story-img-grid triple">
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.21 PM.jpeg" alt="3azouz happy and smiling">
+    </div>
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.21 PM (2).jpeg" alt="3azouz resting peacefully">
+    </div>
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.21 PM (1).jpeg" alt="3azouz relaxing">
+    </div>
+  </div>
+
+  <div class="story-img-grid">
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.22 PM (1).jpeg" alt="3azouz playing with toy">
+    </div>
+    <div class="story-img-item">
+      <img src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.22 PM.jpeg" alt="3azouz chewing on his toy">
+    </div>
+  </div>
+
+  <div class="story-divider"></div>
+
+  <h2>Watch 3azouz <span>in Action</span></h2>
+
+  <p>See the warrior in his element — proof that three legs and a big heart are all you need.</p>
+
+  <div class="story-video-block">
+    <video controls poster="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Image 2026-03-31 at 4.25.21 PM.jpeg">
+      <source src="images/%D8%B9%D8%B2%D9%88%D8%B2/after/WhatsApp Video 2026-03-31 at 4.25.21 PM.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="story-divider"></div>
+
+  <div class="story-quote" style="text-align:center; border-left: none; border-top: 4px solid var(--gold); border-radius: var(--radius);">
+    <p style="margin-bottom: 8px; font-size: 1.2rem;">🐾 Every animal deserves a fighting chance.</p>
+    <p style="opacity: .7; font-weight: 500; font-size: .95rem;">At VENN, we pour the same heart and dedication into every patient that walks — or is carried — through our doors.</p>
+    <div style="margin-top: 24px;">
+      <a href="https://wa.me/201080000657" target="_blank" class="btn-primary">
+        <i class="fab fa-whatsapp"></i> Get in Touch
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="max-w">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="images/logo.png" alt="VENN" class="main-logo-img">
+        </a>
+        <p>Premium veterinary care in Cairo, Egypt. Advanced diagnostics, gentle hands, and a promise to always treat your pet like family.</p>
+        <div class="footer-socials">
+          <a href="https://web.facebook.com/vennanimalhospital" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/vennanimalhospital" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html#why">Why VENN</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#team">Our Team</a></li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="index.html#services">Emergency Care</a></li>
+          <li><a href="index.html#services">Vaccination</a></li>
+          <li><a href="index.html#services">Surgery</a></li>
+          <li><a href="index.html#services">Digital X-Ray</a></li>
+          <li><a href="index.html#services">Home Visits</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-line">
+          <span class="fc-icon">📍</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Venn+Animal+Hospital,+Cairo,+Egypt" target="_blank" class="footer-address-link">التجمع الخامس — الحي الأول — مول لايف ميديكال — خلف المحكمه, Cairo, Egypt</a>
+        </div>
+        <div class="footer-contact-line">
+          <span class="fc-icon">📞</span>
+          <a href="tel:+201080000657" style="color: var(--gold); font-weight:700;">01080000657</a>
+        </div>
+        <div class="footer-contact-line">
+          <span class="fc-icon">💬</span>
+          <a href="https://wa.me/201080000657" target="_blank">WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 VENN Animal Hospital.
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ WHATSAPP FLOAT ═══════ -->
+<a href="https://wa.me/201080000657?text=Hi%20VENN!%20I'd%20like%20to%20learn%20more%20about%20your%20services." target="_blank" class="wa-float" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- ═══════ JAVASCRIPT ═══════ -->
+<script>
+// Mobile menu
+const toggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    toggle.classList.remove('active');
+    navLinks.classList.remove('open');
+  });
+});
+
+// Scroll reveal — not needed for article, but keep for consistency  
+</script>
+
+</body>
+</html>
